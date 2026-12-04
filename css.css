@@ -5,7 +5,7 @@
   --surface-2: #171717;
   --line: rgba(190,190,190,.2);
   --text: #f1f1f1;
-  --muted: #a5a5a5;
+  --muted: #b8b8b8;
   --accent: #f2f2f2;
   --accent-bright: #ffffff;
   --max: 1160px;
@@ -27,33 +27,6 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-}
-body.resume-transitioning { overflow: hidden; }
-.resume-transition-ring {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  pointer-events: none;
-}
-.resume-transition-ring::before {
-  content: '';
-  position: absolute;
-  left: var(--transition-x, 50%);
-  top: var(--transition-y, 50%);
-  width: 54px;
-  aspect-ratio: 1;
-  border: 2px solid rgba(255,255,255,.94);
-  border-radius: 50%;
-  background: #050505;
-  box-shadow: 0 0 16px rgba(255,255,255,.85),0 0 48px rgba(255,255,255,.38),inset 0 0 18px rgba(255,255,255,.2);
-  transform: translate(-50%,-50%) scale(.08);
-  animation: resume-ring-expand 1.15s cubic-bezier(.68,0,.28,1) forwards;
-}
-@keyframes resume-ring-expand {
-  0% { opacity: 0; transform: translate(-50%,-50%) scale(.08); }
-  10% { opacity: 1; }
-  84% { opacity: 1; transform: translate(-50%,-50%) scale(105); }
-  100% { opacity: 1; transform: translate(-50%,-50%) scale(115); }
 }
 .site-loader {
   position: fixed;
@@ -608,60 +581,7 @@ p {
   padding: 116px 38px;
   border-bottom: 1px solid var(--line);
 }
-.section::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  top: 24%;
-  width: clamp(110px,16vw,250px);
-  aspect-ratio: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 8 132 124H8Z' fill='%23050505' stroke='%23dedede' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 1;
-  filter: drop-shadow(0 0 10px rgba(255,255,255,.16)) drop-shadow(0 0 22px rgba(255,255,255,.07));
-  pointer-events: none;
-  --shape-rotation: 0deg;
-  --shape-scale: 1;
-  --shape-tilt-x: 9deg;
-  --shape-tilt-y: -12deg;
-  animation: shape-float 8s ease-in-out infinite;
-}
 .section > * { position: relative; z-index: 1; }
-#about::before,
-#projects::before,
-#beyond::before { left: clamp(8px,2vw,26px); }
-#experience::before,
-#skills::before,
-#contact::before { right: clamp(8px,2vw,26px); }
-#experience::before {
-  --shape-rotation: 18deg;
-  --shape-tilt-y: 13deg;
-  --shape-scale: .78;
-  animation-delay: -2.4s;
-}
-#projects::before {
-  --shape-rotation: -21deg;
-  --shape-scale: .72;
-  --shape-tilt-x: -10deg;
-  animation-delay: -4.1s;
-}
-#skills::before {
-  --shape-rotation: 11deg;
-  --shape-tilt-y: 16deg;
-  --shape-scale: .68;
-  animation-delay: -1.3s;
-}
-#about::before { --shape-rotation: -9deg; --shape-tilt-y: -15deg; --shape-scale: .96; animation-delay: -3.5s; }
-#beyond::before { --shape-rotation: 24deg; --shape-tilt-x: -14deg; --shape-tilt-y: 8deg; --shape-scale: 1.08; animation-delay: -5.2s; }
-#contact::before {
-  --shape-rotation: -15deg;
-  --shape-tilt-x: -12deg;
-  --shape-scale: .9;
-  animation-delay: -3.3s;
-}
-@keyframes shape-float {
-  0%, 100% { transform: perspective(600px) translateY(0) rotateX(var(--shape-tilt-x)) rotateY(var(--shape-tilt-y)) rotateZ(var(--shape-rotation)) scale(var(--shape-scale)); }
-  50% { transform: perspective(600px) translateY(-13px) rotateX(calc(var(--shape-tilt-x) + 5deg)) rotateY(calc(var(--shape-tilt-y) - 5deg)) rotateZ(calc(var(--shape-rotation) + 4deg)) scale(var(--shape-scale)); }
-}
 .section-heading {
   margin-bottom: 47px;
 }
@@ -1205,11 +1125,6 @@ footer>a:last-child:hover {
   }
 }
 @media(max-width:620px) {
-  .section::before {
-    width: clamp(76px,24vw,130px);
-    opacity: .15;
-  }
-
   html {
     scroll-padding-top: 72px;
   }
@@ -1498,10 +1413,6 @@ html.motion-enabled .reveal-on-scroll.in-view {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section::before {
-    animation: none;
-  }
-
   .site-loader {
     animation: none;
     opacity: 0;
@@ -1530,3 +1441,28 @@ html.motion-enabled .reveal-on-scroll.in-view {
     transition: none;
   }
 }
+
+/* Readability over the triangle mosaic background (drawn by triangles.js). */
+.hero-copy {
+  background: rgba(8,8,8,.62);
+  border-color: rgba(255,255,255,.12);
+}
+.hero h1,
+.hero-summary,
+.section h2,
+.section h3,
+.section p,
+.section li,
+.section-intro,
+.fact-label,
+.about-facts strong,
+.contact-details > a,
+.contact-details > span {
+  text-shadow: 0 1px 2px rgba(5,5,5,.9), 0 0 18px rgba(5,5,5,.85);
+}
+.hero-summary { color: #cdcdcd; }
+.about-copy p,
+.beyond-copy > p:last-child,
+.contact-panel > div:first-child > p:not(.eyebrow) { color: #c4c4c4; }
+.contact-panel { background: radial-gradient(ellipse at 8% 0%,rgba(146,146,146,.1),transparent 55%),rgba(14,14,14,.94); }
+.interest-list span { background: rgba(16,16,16,.92); }

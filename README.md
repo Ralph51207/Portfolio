@@ -30,9 +30,15 @@ https://portfolio-gamma-bay-95.vercel.app/
 .
 ├── index.html          # Main portfolio page
 ├── css.css             # Global stylesheet
-├── script.js           # JavaScript for interactivity
+├── script.js           # Page interactivity (loader, reveals, portrait, cat, menu)
+├── triangles.js        # Triangle mosaic background + triangle wipe transition to the resume
 ├── resume.html         # Resume page
 ├── resumestyle.css     # Resume-specific styles
+├── project.html        # Project detail page (filled in by project-detail.js via ?id=)
+├── project-detail.js   # Project data and rendering
+├── project.css         # Project page styles
+├── Portfolio/          # Profile picture
+├── resume/             # Resume PDF
 └── README.md           # Documentation
 
 

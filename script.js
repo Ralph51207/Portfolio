@@ -14,24 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const resumeLinks = document.querySelectorAll('a[href="resume.html"]');
-  resumeLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      event.preventDefault();
-      const bounds = link.getBoundingClientRect();
-      const ring = document.createElement('div');
-      ring.className = 'resume-transition-ring';
-      ring.setAttribute('aria-hidden', 'true');
-      ring.style.setProperty('--transition-x', `${bounds.left + bounds.width / 2}px`);
-      ring.style.setProperty('--transition-y', `${bounds.top + bounds.height / 2}px`);
-      document.body.classList.add('resume-transitioning');
-      document.body.appendChild(ring);
-      ring.addEventListener('animationend', (animationEvent) => {
-        if (animationEvent.animationName === 'resume-ring-expand') window.location.href = link.href;
-      }, { once: true });
-    });
-  });
+  // The resume page transition (triangle grid wipe) lives in triangles.js.
 
   const revealTargets = document.querySelectorAll(
     '.section-heading, .about-copy, .about-facts, .timeline-card, .project-card, .skills-layout, .beyond-copy, .interest-list, .contact-panel'
